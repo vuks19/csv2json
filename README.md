@@ -1,6 +1,6 @@
 # CSV to JSON converter
 
-A small command-line tool, written in Go, that converts a CSV file into a JSON array of objects.
+A small Go package and command-line tool that converts a CSV file into a JSON array of objects.
 
 ## Purpose
 
@@ -10,21 +10,50 @@ Rows are read and written one at a time, so large files don't need to fit in mem
 
 ## Requirements
 
-Go 1.26.5 or later (the version set in `go.mod`).
+Go 1.21 or later (the version set in `go.mod`).
 
-## Usage
-
-Run it directly:
+## Use as a package
 
 ```sh
-go run . -source data.csv -output output.json -numericCols "zip"
+go get github.com/vuks19/csv-to-json-parser
 ```
 
-Or build a binary first:
+```go
+package main
+
+import (
+	"log"
+	"os"
+	"strings"
+
+	csvjson "github.com/vuks19/csv-to-json-parser"
+)
+
+func main() {
+	in := strings.NewReader("id,name\n1,Ana\n")
+	opts := csvjson.Options{NumericColumns: []string{"id"}}
+
+	if err := csvjson.Convert(in, os.Stdout, opts); err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
+`Convert` accepts any `io.Reader` and `io.Writer`. If it returns an error, the writer may already hold partial JSON.
+
+## Use as a command-line tool
+
+Install it:
 
 ```sh
-go build
-./csv-to-json-parser -source data.csv -output output.json -numericCols "zip"
+go install github.com/vuks19/csv-to-json-parser/cmd/csv-to-json@latest
+csv-to-json -source data.csv -output output.json -numericCols "zip"
+```
+
+Or run it from a clone of this repository:
+
+```sh
+go run ./cmd/csv-to-json -source data.csv -output output.json -numericCols "zip"
 ```
 
 | Flag           | Required | Default       | Description                                             |
@@ -79,6 +108,8 @@ Keys are sorted alphabetically, not kept in CSV column order.
 
 ## Conversion rules
 
+These apply to both the package and the command-line tool; `-numericCols` corresponds to `Options.NumericColumns`.
+
 Values are trimmed of surrounding whitespace, then converted by the first rule that matches:
 
 | CSV value                                                               | JSON value                    |
@@ -101,6 +132,6 @@ Even in a `-numericCols` column, text that isn't a valid JSON number stays a str
 - **Arrays and objects are not supported.** A value like `[1,2,3]` never becomes a JSON array, even in a `-numericCols` column:
   - Quoted in the CSV (`"[1,2,3]"`), it is written as the string `"[1,2,3]"`.
   - Unquoted, its commas split it into separate fields, so the row no longer matches the header and the whole conversion fails with `wrong number of fields`.
-- A column whose name contains a comma can't be listed in `-numericCols`.
+- A column whose name contains a comma can't be listed in `-numericCols`, though it works in `Options.NumericColumns`.
 - Booleans are always converted; there is no option to keep `true` or `false` as text.
 - Very large integers in numeric columns are written exactly, but some JSON readers, including JavaScript, round integers beyond 2^53.
