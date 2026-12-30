@@ -93,11 +93,7 @@ go install github.com/vuks19/csv2json/cmd/csv2json@latest
 csv2json -source data.csv -output output.json -numericCols "zip"
 ```
 
-If you get `command not found`, Go's install folder isn't on your `PATH`. On macOS or Linux, add it to your shell's startup file (`~/.zshrc` for zsh, `~/.bashrc` for bash), then open a new terminal:
-
-```sh
-export PATH="$PATH:$(go env GOPATH)/bin"
-```
+If you get `command not found`, see [Fixing `command not found`](#fixing-command-not-found).
 
 Or run it from a clone of this repository:
 
@@ -114,6 +110,61 @@ go run ./cmd/csv2json -source data.csv -output output.json -numericCols "zip"
 Names in `-numericCols` must match the header exactly, including case. Always put the list in quotes: `-numericCols "id, zip"`. Spaces around the commas are ignored, but without quotes the shell splits the list at the space and every name after it is silently dropped. A name that isn't in the header is an error. Without this flag, every number is written as a string.
 
 An existing output file is replaced without warning, but only after the whole conversion succeeds; a failed run leaves it untouched. The tool prints nothing on success; on failure it logs the error and exits with status 1.
+
+### Fixing `command not found`
+
+If the install succeeded but your terminal can't find `csv2json`, Go's install folder isn't on your `PATH`. You only need to fix this once.
+
+#### macOS (zsh)
+
+1. Add Go's install folder to your `~/.zshrc`:
+
+   ```sh
+   echo 'export PATH="$PATH:$(go env GOPATH)/bin"' >> ~/.zshrc
+   ```
+
+2. Reload your shell settings:
+
+   ```sh
+   source ~/.zshrc
+   ```
+
+3. Run the `csv2json` command again. It should now work.
+
+#### Linux (bash)
+
+1. Add Go's install folder to your `~/.bashrc`:
+
+   ```sh
+   echo 'export PATH="$PATH:$(go env GOPATH)/bin"' >> ~/.bashrc
+   ```
+
+2. Reload your shell settings:
+
+   ```sh
+   source ~/.bashrc
+   ```
+
+3. Run the `csv2json` command again. It should now work.
+
+#### Windows (PowerShell)
+
+On Windows the error says that `csv2json` "is not recognized". The Go installer normally sets up `PATH` for you, so first open a new terminal and try again. If that doesn't help:
+
+1. Add Go's install folder to your user `PATH`:
+
+   ```powershell
+   [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$(go env GOPATH)\bin", "User")
+   ```
+
+2. Close the terminal and open a new one. If you use a terminal inside an editor, restart the editor.
+
+3. Run the `csv2json` command again. It should now work.
+
+#### Still not working?
+
+- **`go` is not found either**: Go isn't installed or isn't on your `PATH`. Install it from https://go.dev/dl/, then open a new terminal.
+- **`csv2json` is still not found**: run `ls "$(go env GOPATH)/bin"` (it works in PowerShell too). If `csv2json` isn't listed, run the `go install` command again and check it for errors.
 
 ## Example
 
