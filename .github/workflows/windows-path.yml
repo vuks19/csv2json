@@ -1,0 +1,41 @@
+name: Test Windows PATH fix
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install csv2json
+        run: go install github.com/vuks19/csv2json/cmd/csv2json@latest
+
+      - name: Remove Go's folder from PATH
+        run: |
+          $bin = "$(go env GOPATH)\bin"
+          $path = [Environment]::GetEnvironmentVariable("Path", "User")
+          [Environment]::SetEnvironmentVariable("Path", (($path -split ";" | Where-Object { $_ -ne $bin }) -join ";"), "User")
+
+      - name: Check that csv2json is not found
+        run: |
+          $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
+          if (Get-Command csv2json -ErrorAction SilentlyContinue) { throw "csv2json was found before the fix" }
+
+      - name: Apply the README fix
+        run: |
+          [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$(go env GOPATH)\bin", "User")
+
+      - name: Check that csv2json works
+        run: |
+          $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
+          Get-Command csv2json
+          "id,name,zip`n1,Ana,389" | Set-Content data.csv
+          csv2json -source data.csv -output output.json -numericCols "zip"
+          Get-Content output.json
