@@ -1,0 +1,24 @@
+[
+
+    {
+        "city": "Nis",
+        "email": "ana@example.com",
+        "id": 1,
+        "name": "Ana Jovanovic",
+        "yes": false
+    },
+    {
+        "city": "Belgrade",
+        "email": "marko@example.com",
+        "id": 2,
+        "name": "Marko Petrovic",
+        "yes": true
+    },
+    {
+        "city": "Novi Sad",
+        "email": "elena@example.com",
+        "id": 3,
+        "name": "Elena Nikolic",
+        "yes": false
+    }
+]
