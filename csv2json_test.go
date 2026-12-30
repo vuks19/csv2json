@@ -1,4 +1,4 @@
-package csvjson_test
+package csv2json_test
 
 import (
 	"encoding/csv"
@@ -9,13 +9,13 @@ import (
 	"strings"
 	"testing"
 
-	csvjson "github.com/vuks19/csv-to-json-parser"
+	"github.com/vuks19/csv2json"
 )
 
 func ExampleConvert() {
 	in := strings.NewReader("id,name,active\n1,Ana,true\n")
-	opts := csvjson.Options{NumericColumns: []string{"id"}}
-	if err := csvjson.Convert(in, os.Stdout, opts); err != nil {
+	opts := csv2json.Options{NumericColumns: []string{"id"}}
+	if err := csv2json.Convert(in, os.Stdout, opts); err != nil {
 		panic(err)
 	}
 	// Output:
@@ -58,7 +58,7 @@ func TestConvertValues(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var opts csvjson.Options
+			var opts csv2json.Options
 			if tt.numeric {
 				opts.NumericColumns = []string{"v"}
 			}
@@ -83,7 +83,7 @@ func TestConvertRows(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := convert(t, tt.input, csvjson.Options{}); !reflect.DeepEqual(got, tt.want) {
+			if got := convert(t, tt.input, csv2json.Options{}); !reflect.DeepEqual(got, tt.want) {
 				t.Errorf("got %#v, want %#v", got, tt.want)
 			}
 		})
@@ -104,7 +104,7 @@ func TestConvertErrors(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			var out strings.Builder
-			err := csvjson.Convert(strings.NewReader(tt.input), &out, csvjson.Options{NumericColumns: tt.numeric})
+			err := csv2json.Convert(strings.NewReader(tt.input), &out, csv2json.Options{NumericColumns: tt.numeric})
 			if err == nil {
 				t.Fatal("expected an error")
 			}
@@ -116,7 +116,7 @@ func TestConvertErrors(t *testing.T) {
 }
 
 func TestConvertFieldCount(t *testing.T) {
-	err := csvjson.Convert(strings.NewReader("a,b\n1\n"), &strings.Builder{}, csvjson.Options{})
+	err := csv2json.Convert(strings.NewReader("a,b\n1\n"), &strings.Builder{}, csv2json.Options{})
 	if !errors.Is(err, csv.ErrFieldCount) {
 		t.Errorf("got %v, want csv.ErrFieldCount", err)
 	}
@@ -128,16 +128,16 @@ func (w failingWriter) Write([]byte) (int, error) { return 0, w.err }
 
 func TestConvertWriteError(t *testing.T) {
 	want := errors.New("disk full")
-	err := csvjson.Convert(strings.NewReader("a\n1\n"), failingWriter{want}, csvjson.Options{})
+	err := csv2json.Convert(strings.NewReader("a\n1\n"), failingWriter{want}, csv2json.Options{})
 	if !errors.Is(err, want) {
 		t.Errorf("got %v, want %v", err, want)
 	}
 }
 
-func convert(t *testing.T, input string, opts csvjson.Options) []map[string]any {
+func convert(t *testing.T, input string, opts csv2json.Options) []map[string]any {
 	t.Helper()
 	var out strings.Builder
-	if err := csvjson.Convert(strings.NewReader(input), &out, opts); err != nil {
+	if err := csv2json.Convert(strings.NewReader(input), &out, opts); err != nil {
 		t.Fatal(err)
 	}
 	dec := json.NewDecoder(strings.NewReader(out.String()))

@@ -1,10 +1,10 @@
-// Package csvjson converts CSV data into a JSON array of objects.
+// Package csv2json converts CSV data into a JSON array of objects.
 //
 // The header row supplies the object keys. Values are trimmed of surrounding
 // whitespace; true and false (in any letter case) become booleans, valid JSON
 // numbers in the chosen columns become numbers, and everything else stays a
 // string.
-package csvjson
+package csv2json
 
 import (
 	"encoding/csv"

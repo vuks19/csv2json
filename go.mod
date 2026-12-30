@@ -1,3 +1,3 @@
-module github.com/vuks19/csv-to-json-parser
+module github.com/vuks19/csv2json
 
 go 1.21.0

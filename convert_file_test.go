@@ -1,11 +1,11 @@
-package csvjson_test
+package csv2json_test
 
 import (
 	"os"
 	"path/filepath"
 	"testing"
 
-	csvjson "github.com/vuks19/csv-to-json-parser"
+	"github.com/vuks19/csv2json"
 )
 
 func TestConvertFile(t *testing.T) {
@@ -35,13 +35,13 @@ func TestConvertFile(t *testing.T) {
 
 	write(output, "previous")
 	write(source, "a,b\n1,2\n3\n")
-	if err := csvjson.ConvertFile(source, output, csvjson.Options{}); err == nil {
+	if err := csv2json.ConvertFile(source, output, csv2json.Options{}); err == nil {
 		t.Fatal("expected an error")
 	}
 	check("previous")
 
 	write(source, "a\n1\n")
-	if err := csvjson.ConvertFile(source, output, csvjson.Options{}); err != nil {
+	if err := csv2json.ConvertFile(source, output, csv2json.Options{}); err != nil {
 		t.Fatal(err)
 	}
 	check("[\n\n    {\n        \"a\": \"1\"\n    }\n]\n")
@@ -50,7 +50,7 @@ func TestConvertFile(t *testing.T) {
 func TestConvertFileMissingSource(t *testing.T) {
 	dir := t.TempDir()
 	output := filepath.Join(dir, "out.json")
-	err := csvjson.ConvertFile(filepath.Join(dir, "missing.csv"), output, csvjson.Options{})
+	err := csv2json.ConvertFile(filepath.Join(dir, "missing.csv"), output, csv2json.Options{})
 	if !os.IsNotExist(err) {
 		t.Errorf("got %v, want a not-exist error", err)
 	}

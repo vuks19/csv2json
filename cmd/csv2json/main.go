@@ -1,4 +1,4 @@
-// Command csv-to-json converts a CSV file into a JSON array of objects.
+// Command csv2json converts a CSV file into a JSON array of objects.
 package main
 
 import (
@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	csvjson "github.com/vuks19/csv-to-json-parser"
+	"github.com/vuks19/csv2json"
 )
 
 func main() {
@@ -29,9 +29,9 @@ func main() {
 		log.Fatal("Output file must have a .json extension")
 	}
 
-	opts := csvjson.Options{NumericColumns: splitColumns(*numericCols)}
+	opts := csv2json.Options{NumericColumns: splitColumns(*numericCols)}
 
-	if err := csvjson.ConvertFile(*sourceFile, *outputFile, opts); err != nil {
+	if err := csv2json.ConvertFile(*sourceFile, *outputFile, opts); err != nil {
 		log.Fatal(err)
 	}
 }

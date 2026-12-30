@@ -15,7 +15,7 @@ Go 1.21 or later (the version set in `go.mod`).
 ## Use as a package
 
 ```sh
-go get github.com/vuks19/csv-to-json-parser
+go get github.com/vuks19/csv2json
 ```
 
 ```go
@@ -24,13 +24,13 @@ package main
 import (
 	"log"
 
-	csvjson "github.com/vuks19/csv-to-json-parser"
+	"github.com/vuks19/csv2json"
 )
 
 func main() {
-	opts := csvjson.Options{NumericColumns: []string{"id"}}
+	opts := csv2json.Options{NumericColumns: []string{"id"}}
 
-	if err := csvjson.ConvertFile("data.csv", "output.json", opts); err != nil {
+	if err := csv2json.ConvertFile("data.csv", "output.json", opts); err != nil {
 		log.Fatal(err)
 	}
 }
@@ -38,7 +38,7 @@ func main() {
 
 `ConvertFile` replaces an existing output file only if the conversion succeeds.
 
-For data that isn't in a file, such as an HTTP upload, use `csvjson.Convert(r, w, opts)`, which accepts any `io.Reader` and `io.Writer`. If it returns an error, the writer may already hold partial JSON.
+For data that isn't in a file, such as an HTTP upload, use `csv2json.Convert(r, w, opts)`, which accepts any `io.Reader` and `io.Writer`. If it returns an error, the writer may already hold partial JSON.
 
 ### Example: HTTP upload
 
@@ -52,16 +52,16 @@ import (
 	"log"
 	"net/http"
 
-	csvjson "github.com/vuks19/csv-to-json-parser"
+	"github.com/vuks19/csv2json"
 )
 
 func convert(w http.ResponseWriter, r *http.Request) {
 	body := http.MaxBytesReader(w, r.Body, 10<<20) // allow up to 10 MB
-	opts := csvjson.Options{NumericColumns: []string{"id"}}
+	opts := csv2json.Options{NumericColumns: []string{"id"}}
 
 	// Write to memory first, so a failure never sends partial JSON.
 	var buf bytes.Buffer
-	if err := csvjson.Convert(body, &buf, opts); err != nil {
+	if err := csv2json.Convert(body, &buf, opts); err != nil {
 		http.Error(w, "could not convert CSV: "+err.Error(), http.StatusBadRequest)
 		return
 	}
@@ -89,14 +89,14 @@ Every column in `NumericColumns` must be in the uploaded CSV. An invalid CSV get
 Install it:
 
 ```sh
-go install github.com/vuks19/csv-to-json-parser/cmd/csv-to-json@latest
-csv-to-json -source data.csv -output output.json -numericCols "zip"
+go install github.com/vuks19/csv2json/cmd/csv2json@latest
+csv2json -source data.csv -output output.json -numericCols "zip"
 ```
 
 Or run it from a clone of this repository:
 
 ```sh
-go run ./cmd/csv-to-json -source data.csv -output output.json -numericCols "zip"
+go run ./cmd/csv2json -source data.csv -output output.json -numericCols "zip"
 ```
 
 | Flag           | Required | Default       | Description                                             |
