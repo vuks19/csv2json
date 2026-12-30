@@ -40,6 +40,50 @@ func main() {
 
 For data that isn't in a file, such as an HTTP upload, use `csvjson.Convert(r, w, opts)`, which accepts any `io.Reader` and `io.Writer`. If it returns an error, the writer may already hold partial JSON.
 
+### Example: HTTP upload
+
+This server converts an uploaded CSV and responds with JSON. It writes to memory first, so a failed conversion never sends partial JSON:
+
+```go
+package main
+
+import (
+	"bytes"
+	"log"
+	"net/http"
+
+	csvjson "github.com/vuks19/csv-to-json-parser"
+)
+
+func convert(w http.ResponseWriter, r *http.Request) {
+	body := http.MaxBytesReader(w, r.Body, 10<<20) // allow up to 10 MB
+	opts := csvjson.Options{NumericColumns: []string{"id"}}
+
+	// Write to memory first, so a failure never sends partial JSON.
+	var buf bytes.Buffer
+	if err := csvjson.Convert(body, &buf, opts); err != nil {
+		http.Error(w, "could not convert CSV: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	buf.WriteTo(w)
+}
+
+func main() {
+	http.HandleFunc("/convert", convert)
+	log.Fatal(http.ListenAndServe("localhost:8099", nil))
+}
+```
+
+Start it with `go run .` in your own project, then send a file from another terminal:
+
+```sh
+curl --data-binary @data.csv http://localhost:8099/convert
+```
+
+Every column in `NumericColumns` must be in the uploaded CSV. An invalid CSV gets a `400` response with the error message.
+
 ## Use as a command-line tool
 
 Install it:
