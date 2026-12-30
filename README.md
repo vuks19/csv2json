@@ -178,3 +178,21 @@ Even in a `-numericCols` column, text that isn't a valid JSON number stays a str
 - A column whose name contains a comma can't be listed in `-numericCols`, though it works in `Options.NumericColumns`.
 - Booleans are always converted; there is no option to keep `true` or `false` as text.
 - Very large integers in numeric columns are written exactly, but some JSON readers, including JavaScript, round integers beyond 2^53.
+
+## Contributing
+
+Contributions are welcome, including bug reports, ideas, documentation fixes and code.
+
+- **Open an issue first.** [Describe the bug or change](https://github.com/vuks19/csv2json/issues) so we can discuss it before you spend time on code. For small fixes, such as typos, go straight to a pull request.
+- **Reporting a bug?** Include a small CSV sample, the options or flags you used, and the output you expected and got. Remove any private data from the sample.
+- **Sending a pull request?** Keep it to one change, link the issue, add or update tests, and update this README if behavior changes. Please stick to the Go standard library.
+
+Before you submit, format the code and run the checks:
+
+```sh
+gofmt -w .
+go vet ./...
+go test ./...
+```
+
+By contributing, you agree that your work is released under the project's [MIT license](LICENSE).
