@@ -23,23 +23,22 @@ package main
 
 import (
 	"log"
-	"os"
-	"strings"
 
 	csvjson "github.com/vuks19/csv-to-json-parser"
 )
 
 func main() {
-	in := strings.NewReader("id,name\n1,Ana\n")
 	opts := csvjson.Options{NumericColumns: []string{"id"}}
 
-	if err := csvjson.Convert(in, os.Stdout, opts); err != nil {
+	if err := csvjson.ConvertFile("data.csv", "output.json", opts); err != nil {
 		log.Fatal(err)
 	}
 }
 ```
 
-`Convert` accepts any `io.Reader` and `io.Writer`. If it returns an error, the writer may already hold partial JSON.
+`ConvertFile` replaces an existing output file only if the conversion succeeds.
+
+For data that isn't in a file, such as an HTTP upload, use `csvjson.Convert(r, w, opts)`, which accepts any `io.Reader` and `io.Writer`. If it returns an error, the writer may already hold partial JSON.
 
 ## Use as a command-line tool
 

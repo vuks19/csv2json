@@ -4,7 +4,6 @@ package main
 import (
 	"flag"
 	"log"
-	"os"
 	"path/filepath"
 	"strings"
 
@@ -32,38 +31,9 @@ func main() {
 
 	opts := csvjson.Options{NumericColumns: splitColumns(*numericCols)}
 
-	if err := convertFile(*sourceFile, *outputFile, opts); err != nil {
+	if err := csvjson.ConvertFile(*sourceFile, *outputFile, opts); err != nil {
 		log.Fatal(err)
 	}
-}
-
-// convertFile writes to a temporary file first, so a failed run keeps the
-// existing output.
-func convertFile(source, output string, opts csvjson.Options) error {
-	file, err := os.Open(source)
-	if err != nil {
-		return err
-	}
-	defer file.Close()
-
-	tmpFile := output + ".tmp"
-
-	outFile, err := os.Create(tmpFile)
-	if err != nil {
-		return err
-	}
-
-	err = csvjson.Convert(file, outFile, opts)
-	if closeErr := outFile.Close(); err == nil {
-		err = closeErr
-	}
-	if err == nil {
-		err = os.Rename(tmpFile, output)
-	}
-	if err != nil {
-		os.Remove(tmpFile)
-	}
-	return err
 }
 
 func splitColumns(list string) []string {
