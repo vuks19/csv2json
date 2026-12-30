@@ -1,30 +1,1003 @@
 [
 
     {
-        "city": "Nis",
-        "email": "ana@example.com",
+        "city": "London",
+        "department": "Engineering",
+        "email": "jelena.silva1@example.com",
+        "first_name": "Jelena",
+        "hire_date": "2023-07-23",
         "id": 1,
-        "name": "Ana Jovanovic",
-        "number": "060 000 000",
-        "yes": false,
-        "zip": 389
+        "last_name": "Silva",
+        "salary": 45000
+    },
+    {
+        "city": "Vienna",
+        "department": "Marketing",
+        "email": "stefan.rossi2@example.com",
+        "first_name": "Stefan",
+        "hire_date": "2023-06-22",
+        "id": 2,
+        "last_name": "Rossi",
+        "salary": 42000
+    },
+    {
+        "city": "Vienna",
+        "department": "HR",
+        "email": "ana.muller3@example.com",
+        "first_name": "Ana",
+        "hire_date": "2025-10-21",
+        "id": 3,
+        "last_name": "Muller",
+        "salary": 30000
+    },
+    {
+        "city": "Paris",
+        "department": "HR",
+        "email": "stefan.brown4@example.com",
+        "first_name": "Stefan",
+        "hire_date": "2021-07-24",
+        "id": 4,
+        "last_name": "Brown",
+        "salary": 43000
     },
     {
         "city": "Belgrade",
-        "email": "marko@example.com",
-        "id": 2,
-        "name": "Marko Petrovic",
-        "number": "061 111 111",
-        "yes": true,
-        "zip": 202
+        "department": "Support",
+        "email": "ana.jones5@example.com",
+        "first_name": "Ana",
+        "hire_date": "2018-02-07",
+        "id": 5,
+        "last_name": "Jones",
+        "salary": 99000
     },
     {
-        "city": "Novi Sad",
-        "email": "elena@example.com",
-        "id": 3,
-        "name": "Elena Nikolic",
-        "number": "076 787 983",
-        "yes": false,
-        "zip": 209
+        "city": "Vienna",
+        "department": "Support",
+        "email": "mila.novak6@example.com",
+        "first_name": "Mila",
+        "hire_date": "2023-12-02",
+        "id": 6,
+        "last_name": "Novak",
+        "salary": 33500
+    },
+    {
+        "city": "Prague",
+        "department": "HR",
+        "email": "nikola.rossi7@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2021-11-16",
+        "id": 7,
+        "last_name": "Rossi",
+        "salary": 59500
+    },
+    {
+        "city": "Prague",
+        "department": "Engineering",
+        "email": "nikola.novak8@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2022-09-01",
+        "id": 8,
+        "last_name": "Novak",
+        "salary": 32500
+    },
+    {
+        "city": "Berlin",
+        "department": "Support",
+        "email": "ivana.smith9@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2019-05-11",
+        "id": 9,
+        "last_name": "Smith",
+        "salary": 67500
+    },
+    {
+        "city": "Vienna",
+        "department": "HR",
+        "email": "luka.kim10@example.com",
+        "first_name": "Luka",
+        "hire_date": "2020-02-17",
+        "id": 10,
+        "last_name": "Kim",
+        "salary": 115500
+    },
+    {
+        "city": "Prague",
+        "department": "HR",
+        "email": "sara.brown11@example.com",
+        "first_name": "Sara",
+        "hire_date": "2024-08-09",
+        "id": 11,
+        "last_name": "Brown",
+        "salary": 80000
+    },
+    {
+        "city": "Paris",
+        "department": "Support",
+        "email": "ana.rossi12@example.com",
+        "first_name": "Ana",
+        "hire_date": "2022-08-25",
+        "id": 12,
+        "last_name": "Rossi",
+        "salary": 81500
+    },
+    {
+        "city": "Rome",
+        "department": "Sales",
+        "email": "jelena.garcia13@example.com",
+        "first_name": "Jelena",
+        "hire_date": "2025-06-11",
+        "id": 13,
+        "last_name": "Garcia",
+        "salary": 86000
+    },
+    {
+        "city": "Berlin",
+        "department": "HR",
+        "email": "ivana.smith14@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2022-02-26",
+        "id": 14,
+        "last_name": "Smith",
+        "salary": 80000
+    },
+    {
+        "city": "Prague",
+        "department": "Sales",
+        "email": "stefan.jones15@example.com",
+        "first_name": "Stefan",
+        "hire_date": "2025-11-21",
+        "id": 15,
+        "last_name": "Jones",
+        "salary": 69000
+    },
+    {
+        "city": "Vienna",
+        "department": "Support",
+        "email": "david.silva16@example.com",
+        "first_name": "David",
+        "hire_date": "2019-11-22",
+        "id": 16,
+        "last_name": "Silva",
+        "salary": 51500
+    },
+    {
+        "city": "Belgrade",
+        "department": "Marketing",
+        "email": "ivana.novak17@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2024-02-24",
+        "id": 17,
+        "last_name": "Novak",
+        "salary": 99000
+    },
+    {
+        "city": "Rome",
+        "department": "HR",
+        "email": "nikola.muller18@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2023-02-24",
+        "id": 18,
+        "last_name": "Muller",
+        "salary": 75000
+    },
+    {
+        "city": "Belgrade",
+        "department": "Finance",
+        "email": "sara.kim19@example.com",
+        "first_name": "Sara",
+        "hire_date": "2019-06-14",
+        "id": 19,
+        "last_name": "Kim",
+        "salary": 95500
+    },
+    {
+        "city": "Paris",
+        "department": "Finance",
+        "email": "ivana.kim20@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2023-05-25",
+        "id": 20,
+        "last_name": "Kim",
+        "salary": 37000
+    },
+    {
+        "city": "Paris",
+        "department": "HR",
+        "email": "luka.silva21@example.com",
+        "first_name": "Luka",
+        "hire_date": "2023-06-10",
+        "id": 21,
+        "last_name": "Silva",
+        "salary": 82500
+    },
+    {
+        "city": "Rome",
+        "department": "Sales",
+        "email": "luka.muller22@example.com",
+        "first_name": "Luka",
+        "hire_date": "2024-01-22",
+        "id": 22,
+        "last_name": "Muller",
+        "salary": 98500
+    },
+    {
+        "city": "Rome",
+        "department": "Finance",
+        "email": "david.silva23@example.com",
+        "first_name": "David",
+        "hire_date": "2018-04-25",
+        "id": 23,
+        "last_name": "Silva",
+        "salary": 106500
+    },
+    {
+        "city": "Berlin",
+        "department": "Sales",
+        "email": "nikola.petrovic24@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2020-11-11",
+        "id": 24,
+        "last_name": "Petrovic",
+        "salary": 100500
+    },
+    {
+        "city": "London",
+        "department": "Sales",
+        "email": "ana.smith25@example.com",
+        "first_name": "Ana",
+        "hire_date": "2018-03-01",
+        "id": 25,
+        "last_name": "Smith",
+        "salary": 87500
+    },
+    {
+        "city": "Madrid",
+        "department": "Sales",
+        "email": "sara.novak26@example.com",
+        "first_name": "Sara",
+        "hire_date": "2020-01-27",
+        "id": 26,
+        "last_name": "Novak",
+        "salary": 109500
+    },
+    {
+        "city": "London",
+        "department": "Marketing",
+        "email": "luka.brown27@example.com",
+        "first_name": "Luka",
+        "hire_date": "2020-11-11",
+        "id": 27,
+        "last_name": "Brown",
+        "salary": 50000
+    },
+    {
+        "city": "Madrid",
+        "department": "Support",
+        "email": "ivana.petrovic28@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2023-02-06",
+        "id": 28,
+        "last_name": "Petrovic",
+        "salary": 67500
+    },
+    {
+        "city": "Prague",
+        "department": "Sales",
+        "email": "luka.rossi29@example.com",
+        "first_name": "Luka",
+        "hire_date": "2021-07-01",
+        "id": 29,
+        "last_name": "Rossi",
+        "salary": 33000
+    },
+    {
+        "city": "Vienna",
+        "department": "Marketing",
+        "email": "mila.garcia30@example.com",
+        "first_name": "Mila",
+        "hire_date": "2019-03-22",
+        "id": 30,
+        "last_name": "Garcia",
+        "salary": 63000
+    },
+    {
+        "city": "Paris",
+        "department": "HR",
+        "email": "sara.kim31@example.com",
+        "first_name": "Sara",
+        "hire_date": "2018-03-27",
+        "id": 31,
+        "last_name": "Kim",
+        "salary": 85000
+    },
+    {
+        "city": "Vienna",
+        "department": "Marketing",
+        "email": "nikola.jones32@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2026-01-23",
+        "id": 32,
+        "last_name": "Jones",
+        "salary": 34500
+    },
+    {
+        "city": "Vienna",
+        "department": "HR",
+        "email": "jelena.rossi33@example.com",
+        "first_name": "Jelena",
+        "hire_date": "2025-01-27",
+        "id": 33,
+        "last_name": "Rossi",
+        "salary": 58000
+    },
+    {
+        "city": "Paris",
+        "department": "HR",
+        "email": "ivana.rossi34@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2018-05-06",
+        "id": 34,
+        "last_name": "Rossi",
+        "salary": 113000
+    },
+    {
+        "city": "Rome",
+        "department": "Support",
+        "email": "mila.silva35@example.com",
+        "first_name": "Mila",
+        "hire_date": "2022-10-13",
+        "id": 35,
+        "last_name": "Silva",
+        "salary": 110500
+    },
+    {
+        "city": "Berlin",
+        "department": "Marketing",
+        "email": "ana.brown36@example.com",
+        "first_name": "Ana",
+        "hire_date": "2021-06-08",
+        "id": 36,
+        "last_name": "Brown",
+        "salary": 36000
+    },
+    {
+        "city": "Madrid",
+        "department": "Engineering",
+        "email": "marko.smith37@example.com",
+        "first_name": "Marko",
+        "hire_date": "2022-09-01",
+        "id": 37,
+        "last_name": "Smith",
+        "salary": 50000
+    },
+    {
+        "city": "Berlin",
+        "department": "Sales",
+        "email": "david.brown38@example.com",
+        "first_name": "David",
+        "hire_date": "2018-06-05",
+        "id": 38,
+        "last_name": "Brown",
+        "salary": 101500
+    },
+    {
+        "city": "Prague",
+        "department": "Marketing",
+        "email": "david.novak39@example.com",
+        "first_name": "David",
+        "hire_date": "2024-12-26",
+        "id": 39,
+        "last_name": "Novak",
+        "salary": 120000
+    },
+    {
+        "city": "Vienna",
+        "department": "Marketing",
+        "email": "ivana.jones40@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2019-02-10",
+        "id": 40,
+        "last_name": "Jones",
+        "salary": 74000
+    },
+    {
+        "city": "Vienna",
+        "department": "HR",
+        "email": "nikola.silva41@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2023-07-10",
+        "id": 41,
+        "last_name": "Silva",
+        "salary": 54500
+    },
+    {
+        "city": "Madrid",
+        "department": "HR",
+        "email": "marko.muller42@example.com",
+        "first_name": "Marko",
+        "hire_date": "2018-03-12",
+        "id": 42,
+        "last_name": "Muller",
+        "salary": 93500
+    },
+    {
+        "city": "Vienna",
+        "department": "Engineering",
+        "email": "luka.silva43@example.com",
+        "first_name": "Luka",
+        "hire_date": "2019-10-05",
+        "id": 43,
+        "last_name": "Silva",
+        "salary": 32000
+    },
+    {
+        "city": "Berlin",
+        "department": "Engineering",
+        "email": "nikola.garcia44@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2020-05-22",
+        "id": 44,
+        "last_name": "Garcia",
+        "salary": 84500
+    },
+    {
+        "city": "Vienna",
+        "department": "HR",
+        "email": "sara.smith45@example.com",
+        "first_name": "Sara",
+        "hire_date": "2025-09-15",
+        "id": 45,
+        "last_name": "Smith",
+        "salary": 74000
+    },
+    {
+        "city": "Paris",
+        "department": "Sales",
+        "email": "ivana.rossi46@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2018-12-13",
+        "id": 46,
+        "last_name": "Rossi",
+        "salary": 35000
+    },
+    {
+        "city": "Berlin",
+        "department": "HR",
+        "email": "jelena.petrovic47@example.com",
+        "first_name": "Jelena",
+        "hire_date": "2021-01-02",
+        "id": 47,
+        "last_name": "Petrovic",
+        "salary": 57000
+    },
+    {
+        "city": "Madrid",
+        "department": "Engineering",
+        "email": "luka.silva48@example.com",
+        "first_name": "Luka",
+        "hire_date": "2021-10-25",
+        "id": 48,
+        "last_name": "Silva",
+        "salary": 73000
+    },
+    {
+        "city": "Paris",
+        "department": "HR",
+        "email": "marko.brown49@example.com",
+        "first_name": "Marko",
+        "hire_date": "2019-07-09",
+        "id": 49,
+        "last_name": "Brown",
+        "salary": 92500
+    },
+    {
+        "city": "London",
+        "department": "Engineering",
+        "email": "david.kim50@example.com",
+        "first_name": "David",
+        "hire_date": "2022-07-24",
+        "id": 50,
+        "last_name": "Kim",
+        "salary": 35000
+    },
+    {
+        "city": "Berlin",
+        "department": "Marketing",
+        "email": "marko.muller51@example.com",
+        "first_name": "Marko",
+        "hire_date": "2019-04-15",
+        "id": 51,
+        "last_name": "Muller",
+        "salary": 73500
+    },
+    {
+        "city": "Vienna",
+        "department": "Sales",
+        "email": "david.silva52@example.com",
+        "first_name": "David",
+        "hire_date": "2024-03-03",
+        "id": 52,
+        "last_name": "Silva",
+        "salary": 103000
+    },
+    {
+        "city": "London",
+        "department": "Engineering",
+        "email": "nikola.silva53@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2021-04-25",
+        "id": 53,
+        "last_name": "Silva",
+        "salary": 76500
+    },
+    {
+        "city": "London",
+        "department": "Finance",
+        "email": "david.kim54@example.com",
+        "first_name": "David",
+        "hire_date": "2019-03-18",
+        "id": 54,
+        "last_name": "Kim",
+        "salary": 65000
+    },
+    {
+        "city": "Belgrade",
+        "department": "HR",
+        "email": "ana.brown55@example.com",
+        "first_name": "Ana",
+        "hire_date": "2018-03-01",
+        "id": 55,
+        "last_name": "Brown",
+        "salary": 115500
+    },
+    {
+        "city": "London",
+        "department": "Sales",
+        "email": "marko.muller56@example.com",
+        "first_name": "Marko",
+        "hire_date": "2020-09-08",
+        "id": 56,
+        "last_name": "Muller",
+        "salary": 54000
+    },
+    {
+        "city": "Berlin",
+        "department": "Sales",
+        "email": "david.muller57@example.com",
+        "first_name": "David",
+        "hire_date": "2019-11-17",
+        "id": 57,
+        "last_name": "Muller",
+        "salary": 87500
+    },
+    {
+        "city": "London",
+        "department": "Finance",
+        "email": "nikola.petrovic58@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2024-02-02",
+        "id": 58,
+        "last_name": "Petrovic",
+        "salary": 78000
+    },
+    {
+        "city": "Madrid",
+        "department": "Support",
+        "email": "sara.kim59@example.com",
+        "first_name": "Sara",
+        "hire_date": "2021-07-12",
+        "id": 59,
+        "last_name": "Kim",
+        "salary": 91000
+    },
+    {
+        "city": "Rome",
+        "department": "Sales",
+        "email": "marko.novak60@example.com",
+        "first_name": "Marko",
+        "hire_date": "2018-02-13",
+        "id": 60,
+        "last_name": "Novak",
+        "salary": 33000
+    },
+    {
+        "city": "Rome",
+        "department": "Finance",
+        "email": "sara.silva61@example.com",
+        "first_name": "Sara",
+        "hire_date": "2021-07-07",
+        "id": 61,
+        "last_name": "Silva",
+        "salary": 80000
+    },
+    {
+        "city": "London",
+        "department": "Engineering",
+        "email": "mila.smith62@example.com",
+        "first_name": "Mila",
+        "hire_date": "2023-02-11",
+        "id": 62,
+        "last_name": "Smith",
+        "salary": 106500
+    },
+    {
+        "city": "Paris",
+        "department": "HR",
+        "email": "marko.brown63@example.com",
+        "first_name": "Marko",
+        "hire_date": "2025-09-19",
+        "id": 63,
+        "last_name": "Brown",
+        "salary": 99000
+    },
+    {
+        "city": "Madrid",
+        "department": "Marketing",
+        "email": "stefan.garcia64@example.com",
+        "first_name": "Stefan",
+        "hire_date": "2020-05-01",
+        "id": 64,
+        "last_name": "Garcia",
+        "salary": 99000
+    },
+    {
+        "city": "Paris",
+        "department": "Engineering",
+        "email": "sara.novak65@example.com",
+        "first_name": "Sara",
+        "hire_date": "2021-02-24",
+        "id": 65,
+        "last_name": "Novak",
+        "salary": 40000
+    },
+    {
+        "city": "London",
+        "department": "Support",
+        "email": "marko.rossi66@example.com",
+        "first_name": "Marko",
+        "hire_date": "2025-03-20",
+        "id": 66,
+        "last_name": "Rossi",
+        "salary": 103500
+    },
+    {
+        "city": "Vienna",
+        "department": "Engineering",
+        "email": "luka.novak67@example.com",
+        "first_name": "Luka",
+        "hire_date": "2021-09-02",
+        "id": 67,
+        "last_name": "Novak",
+        "salary": 35000
+    },
+    {
+        "city": "Madrid",
+        "department": "Marketing",
+        "email": "jelena.garcia68@example.com",
+        "first_name": "Jelena",
+        "hire_date": "2019-02-18",
+        "id": 68,
+        "last_name": "Garcia",
+        "salary": 72500
+    },
+    {
+        "city": "London",
+        "department": "Marketing",
+        "email": "ivana.silva69@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2018-03-25",
+        "id": 69,
+        "last_name": "Silva",
+        "salary": 58000
+    },
+    {
+        "city": "London",
+        "department": "Engineering",
+        "email": "nikola.muller70@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2018-10-18",
+        "id": 70,
+        "last_name": "Muller",
+        "salary": 100500
+    },
+    {
+        "city": "Belgrade",
+        "department": "Engineering",
+        "email": "marko.jones71@example.com",
+        "first_name": "Marko",
+        "hire_date": "2023-07-14",
+        "id": 71,
+        "last_name": "Jones",
+        "salary": 75500
+    },
+    {
+        "city": "London",
+        "department": "HR",
+        "email": "stefan.petrovic72@example.com",
+        "first_name": "Stefan",
+        "hire_date": "2018-11-12",
+        "id": 72,
+        "last_name": "Petrovic",
+        "salary": 71500
+    },
+    {
+        "city": "Berlin",
+        "department": "Marketing",
+        "email": "ivana.petrovic73@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2021-08-02",
+        "id": 73,
+        "last_name": "Petrovic",
+        "salary": 48000
+    },
+    {
+        "city": "Madrid",
+        "department": "Marketing",
+        "email": "sara.smith74@example.com",
+        "first_name": "Sara",
+        "hire_date": "2019-08-04",
+        "id": 74,
+        "last_name": "Smith",
+        "salary": 56000
+    },
+    {
+        "city": "Rome",
+        "department": "HR",
+        "email": "ivana.jones75@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2024-03-14",
+        "id": 75,
+        "last_name": "Jones",
+        "salary": 116000
+    },
+    {
+        "city": "Madrid",
+        "department": "Finance",
+        "email": "nikola.petrovic76@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2019-10-09",
+        "id": 76,
+        "last_name": "Petrovic",
+        "salary": 98500
+    },
+    {
+        "city": "Madrid",
+        "department": "Sales",
+        "email": "ana.novak77@example.com",
+        "first_name": "Ana",
+        "hire_date": "2023-01-04",
+        "id": 77,
+        "last_name": "Novak",
+        "salary": 117000
+    },
+    {
+        "city": "Madrid",
+        "department": "HR",
+        "email": "mila.kim78@example.com",
+        "first_name": "Mila",
+        "hire_date": "2024-01-13",
+        "id": 78,
+        "last_name": "Kim",
+        "salary": 86000
+    },
+    {
+        "city": "Vienna",
+        "department": "Engineering",
+        "email": "stefan.jones79@example.com",
+        "first_name": "Stefan",
+        "hire_date": "2020-11-22",
+        "id": 79,
+        "last_name": "Jones",
+        "salary": 51500
+    },
+    {
+        "city": "Vienna",
+        "department": "HR",
+        "email": "stefan.jones80@example.com",
+        "first_name": "Stefan",
+        "hire_date": "2018-09-13",
+        "id": 80,
+        "last_name": "Jones",
+        "salary": 32000
+    },
+    {
+        "city": "Berlin",
+        "department": "HR",
+        "email": "luka.silva81@example.com",
+        "first_name": "Luka",
+        "hire_date": "2019-07-22",
+        "id": 81,
+        "last_name": "Silva",
+        "salary": 46000
+    },
+    {
+        "city": "Vienna",
+        "department": "HR",
+        "email": "sara.brown82@example.com",
+        "first_name": "Sara",
+        "hire_date": "2019-12-07",
+        "id": 82,
+        "last_name": "Brown",
+        "salary": 81000
+    },
+    {
+        "city": "Paris",
+        "department": "Finance",
+        "email": "david.smith83@example.com",
+        "first_name": "David",
+        "hire_date": "2019-12-29",
+        "id": 83,
+        "last_name": "Smith",
+        "salary": 30500
+    },
+    {
+        "city": "Prague",
+        "department": "Support",
+        "email": "ivana.garcia84@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2026-03-15",
+        "id": 84,
+        "last_name": "Garcia",
+        "salary": 111500
+    },
+    {
+        "city": "Rome",
+        "department": "Finance",
+        "email": "nikola.novak85@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2023-05-16",
+        "id": 85,
+        "last_name": "Novak",
+        "salary": 117500
+    },
+    {
+        "city": "Rome",
+        "department": "HR",
+        "email": "nikola.muller86@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2026-03-02",
+        "id": 86,
+        "last_name": "Muller",
+        "salary": 108000
+    },
+    {
+        "city": "Belgrade",
+        "department": "Sales",
+        "email": "sara.novak87@example.com",
+        "first_name": "Sara",
+        "hire_date": "2025-03-28",
+        "id": 87,
+        "last_name": "Novak",
+        "salary": 95000
+    },
+    {
+        "city": "Paris",
+        "department": "Engineering",
+        "email": "luka.petrovic88@example.com",
+        "first_name": "Luka",
+        "hire_date": "2025-10-07",
+        "id": 88,
+        "last_name": "Petrovic",
+        "salary": 68000
+    },
+    {
+        "city": "Rome",
+        "department": "Marketing",
+        "email": "sara.kim89@example.com",
+        "first_name": "Sara",
+        "hire_date": "2025-11-12",
+        "id": 89,
+        "last_name": "Kim",
+        "salary": 119500
+    },
+    {
+        "city": "London",
+        "department": "Sales",
+        "email": "stefan.silva90@example.com",
+        "first_name": "Stefan",
+        "hire_date": "2023-10-07",
+        "id": 90,
+        "last_name": "Silva",
+        "salary": 107500
+    },
+    {
+        "city": "Berlin",
+        "department": "Marketing",
+        "email": "david.muller91@example.com",
+        "first_name": "David",
+        "hire_date": "2022-10-14",
+        "id": 91,
+        "last_name": "Muller",
+        "salary": 62000
+    },
+    {
+        "city": "Belgrade",
+        "department": "Finance",
+        "email": "nikola.silva92@example.com",
+        "first_name": "Nikola",
+        "hire_date": "2022-06-01",
+        "id": 92,
+        "last_name": "Silva",
+        "salary": 117000
+    },
+    {
+        "city": "Berlin",
+        "department": "HR",
+        "email": "luka.muller93@example.com",
+        "first_name": "Luka",
+        "hire_date": "2023-11-18",
+        "id": 93,
+        "last_name": "Muller",
+        "salary": 35000
+    },
+    {
+        "city": "London",
+        "department": "Engineering",
+        "email": "marko.brown94@example.com",
+        "first_name": "Marko",
+        "hire_date": "2019-07-24",
+        "id": 94,
+        "last_name": "Brown",
+        "salary": 40500
+    },
+    {
+        "city": "Prague",
+        "department": "Marketing",
+        "email": "david.smith95@example.com",
+        "first_name": "David",
+        "hire_date": "2022-11-09",
+        "id": 95,
+        "last_name": "Smith",
+        "salary": 78500
+    },
+    {
+        "city": "Rome",
+        "department": "Finance",
+        "email": "mila.petrovic96@example.com",
+        "first_name": "Mila",
+        "hire_date": "2024-12-24",
+        "id": 96,
+        "last_name": "Petrovic",
+        "salary": 46000
+    },
+    {
+        "city": "London",
+        "department": "Finance",
+        "email": "stefan.novak97@example.com",
+        "first_name": "Stefan",
+        "hire_date": "2023-12-28",
+        "id": 97,
+        "last_name": "Novak",
+        "salary": 106500
+    },
+    {
+        "city": "Madrid",
+        "department": "Engineering",
+        "email": "mila.smith98@example.com",
+        "first_name": "Mila",
+        "hire_date": "2022-04-01",
+        "id": 98,
+        "last_name": "Smith",
+        "salary": 61500
+    },
+    {
+        "city": "Paris",
+        "department": "HR",
+        "email": "ivana.jones99@example.com",
+        "first_name": "Ivana",
+        "hire_date": "2024-06-29",
+        "id": 99,
+        "last_name": "Jones",
+        "salary": 86000
+    },
+    {
+        "city": "Paris",
+        "department": "Engineering",
+        "email": "ana.jones100@example.com",
+        "first_name": "Ana",
+        "hire_date": "2019-12-10",
+        "id": 100,
+        "last_name": "Jones",
+        "salary": 56000
     }
 ]

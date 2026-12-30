@@ -98,6 +98,9 @@ Even in a `-numericCols` column, text that isn't a valid JSON number stays a str
 
 ## Limitations
 
+- **Arrays and objects are not supported.** A value like `[1,2,3]` never becomes a JSON array, even in a `-numericCols` column:
+  - Quoted in the CSV (`"[1,2,3]"`), it is written as the string `"[1,2,3]"`.
+  - Unquoted, its commas split it into separate fields, so the row no longer matches the header and the whole conversion fails with `wrong number of fields`.
 - A column whose name contains a comma can't be listed in `-numericCols`.
 - Booleans are always converted; there is no option to keep `true` or `false` as text.
 - Very large integers in numeric columns are written exactly, but some JSON readers, including JavaScript, round integers beyond 2^53.
