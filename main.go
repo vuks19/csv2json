@@ -139,7 +139,6 @@ func main() {
 	}
 }
 
-func parseValues(s string) any {
 func parseValues(s, key string, numericColumns []string) any {
 	if slices.Contains(numericColumns, key) {
 		if _, err := strconv.ParseFloat(s, 64); err == nil && json.Valid([]byte(s)) {
