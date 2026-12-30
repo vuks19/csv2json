@@ -17,14 +17,14 @@ Go 1.26.5 or later (the version set in `go.mod`).
 Run it directly:
 
 ```sh
-go run . -source data.csv -output output.json -numericCols zip
+go run . -source data.csv -output output.json -numericCols "zip"
 ```
 
 Or build a binary first:
 
 ```sh
 go build
-./csv-to-json-parser -source data.csv -output output.json -numericCols zip
+./csv-to-json-parser -source data.csv -output output.json -numericCols "zip"
 ```
 
 | Flag           | Required | Default       | Description                                             |
@@ -33,7 +33,7 @@ go build
 | `-output`      | no       | `output.json` | JSON file to write; must end in `.json`                 |
 | `-numericCols` | no       |               | Comma-separated columns whose numbers become JSON numbers |
 
-Names in `-numericCols` must match the header exactly, including case. Spaces around the commas are ignored, but then the list needs quotes (`-numericCols "id, zip"`). A name that isn't in the header is an error. Without this flag, every number is written as a string.
+Names in `-numericCols` must match the header exactly, including case. Always put the list in quotes: `-numericCols "id, zip"`. Spaces around the commas are ignored, but without quotes the shell splits the list at the space and every name after it is silently dropped. A name that isn't in the header is an error. Without this flag, every number is written as a string.
 
 An existing output file is replaced without warning, but only after the whole conversion succeeds; a failed run leaves it untouched. The tool prints nothing on success; on failure it logs the error and exits with status 1.
 
@@ -47,7 +47,7 @@ id,name,email,city,yes,number,zip
 2,Marko Petrovic,marko@example.com,Belgrade,true,061 111 111,202
 ```
 
-Output with `-numericCols zip`:
+Output with `-numericCols "zip"`:
 
 ```json
 [

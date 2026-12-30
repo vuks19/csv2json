@@ -17,7 +17,7 @@ import (
 func main() {
 	sourceFile := flag.String("source", "", "-source=data.csv")
 	outputFile := flag.String("output", "output.json", "-output=data.json")
-	numericCols := flag.String("numericCols", "", "-numericCols=zip,value")
+	numericCols := flag.String("numericCols", "", `-numericCols="zip, value"`)
 
 	flag.Parse()
 
