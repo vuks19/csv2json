@@ -4,7 +4,7 @@ A small command-line tool, written in Go, that converts a CSV file into a JSON a
 
 ## Purpose
 
-CSV stores every value as plain text. This tool turns each row into a JSON object, using the header row for the keys, and converts numbers and booleans to real JSON types. That makes the data ready for APIs, scripts or test fixtures.
+CSV stores every value as plain text. This tool turns each row into a JSON object, using the header row for the keys, and converts booleans, plus numbers in the columns you choose, to real JSON types. That makes the data ready for APIs, scripts or test fixtures.
 
 Rows are read and written one at a time, so large files don't need to fit in memory. It uses only the Go standard library.
 
@@ -17,34 +17,37 @@ Go 1.26.5 or later (the version set in `go.mod`).
 Run it directly:
 
 ```sh
-go run . -source data.csv -output output.json
+go run . -source data.csv -output output.json -numericCols zip
 ```
 
 Or build a binary first:
 
 ```sh
 go build
-./csv-to-json-parser -source data.csv -output output.json
+./csv-to-json-parser -source data.csv -output output.json -numericCols zip
 ```
 
-| Flag      | Required | Default       | Description                              |
-| --------- | -------- | ------------- | ---------------------------------------- |
-| `-source` | yes      |               | CSV file to read; must end in `.csv`     |
-| `-output` | no       | `output.json` | JSON file to write; must end in `.json`  |
+| Flag           | Required | Default       | Description                                             |
+| -------------- | -------- | ------------- | ------------------------------------------------------- |
+| `-source`      | yes      |               | CSV file to read; must end in `.csv`                    |
+| `-output`      | no       | `output.json` | JSON file to write; must end in `.json`                 |
+| `-numericCols` | no       |               | Comma-separated columns whose numbers become JSON numbers |
+
+Names in `-numericCols` must match the header exactly, including case, with no spaces around the commas (`-numericCols id,zip`). A name that isn't in the header is an error. Without this flag, every number is written as a string.
 
 An existing output file is replaced without warning, but only after the whole conversion succeeds; a failed run leaves it untouched. The tool prints nothing on success; on failure it logs the error and exits with status 1.
 
 ## Example
 
-Input, `data.csv`:
+The first two rows of `data.csv`:
 
 ```csv
-id,name,email,city,yes
-1,Ana Jovanovic,ana@example.com,Nis,false
-2,Marko Petrovic,marko@example.com,Belgrade,true
+id,name,email,city,yes,number,zip
+1,Ana Jovanovic,ana@example.com,Nis,false,060 000 000,389
+2,Marko Petrovic,marko@example.com,Belgrade,true,061 111 111,202
 ```
 
-Output, `output.json`:
+Output with `-numericCols zip`:
 
 ```json
 [
@@ -52,19 +55,25 @@ Output, `output.json`:
     {
         "city": "Nis",
         "email": "ana@example.com",
-        "id": 1,
+        "id": "1",
         "name": "Ana Jovanovic",
-        "yes": false
+        "number": "060 000 000",
+        "yes": false,
+        "zip": 389
     },
     {
         "city": "Belgrade",
         "email": "marko@example.com",
-        "id": 2,
+        "id": "2",
         "name": "Marko Petrovic",
-        "yes": true
+        "number": "061 111 111",
+        "yes": true,
+        "zip": 202
     }
 ]
 ```
+
+`zip` becomes a number because it is listed; `id` is not listed, so it stays a string.
 
 Keys are sorted alphabetically, not kept in CSV column order.
 
@@ -72,12 +81,12 @@ Keys are sorted alphabetically, not kept in CSV column order.
 
 Values are trimmed of surrounding whitespace, then converted by the first rule that matches:
 
-| CSV value                          | JSON value                     |
-| ---------------------------------- | ------------------------------ |
-| Valid JSON number, e.g. `42`, `-1.50`, `1e3` | number, digits unchanged |
-| `true` / `false`, any letter case  | boolean                        |
-| Anything else                      | string                         |
-| Empty                              | empty string `""`, not `null`  |
+| CSV value                                                               | JSON value                    |
+| ----------------------------------------------------------------------- | ----------------------------- |
+| Valid JSON number in a `-numericCols` column, e.g. `42`, `-1.50`, `1e3` | number, digits unchanged      |
+| `true` / `false`, any letter case, in any column                        | boolean                       |
+| Anything else                                                           | string                        |
+| Empty                                                                   | empty string `""`, not `null` |
 
 Input requirements:
 
@@ -85,9 +94,10 @@ Input requirements:
 - Every row must have the same number of fields as the header.
 - The delimiter must be a comma. Quoted fields and a UTF-8 byte order mark are supported.
 
-Text that only looks like a number stays a string: leading zeros (`00123`), a leading plus (`+38160123`), `NaN`, `Infinity`, hexadecimal (`0x10`), a missing digit around the decimal point (`.5`, `5.`), and numbers too large for a 64-bit float (`1e999`).
+Even in a `-numericCols` column, text that isn't a valid JSON number stays a string, without an error: leading zeros (`00123`), a leading plus (`+38160123`), `NaN`, `Infinity`, hexadecimal (`0x10`), a missing digit around the decimal point (`.5`, `5.`), and numbers too large for a 64-bit float (`1e999`).
 
 ## Limitations
 
-- There is no option to force a column to text, so an ID or phone number made only of digits with no leading zero becomes a number.
-- Very large integers are written exactly, but some JSON readers, including JavaScript, round integers beyond 2^53.
+- A column whose name contains a comma can't be listed in `-numericCols`.
+- Booleans are always converted; there is no option to keep `true` or `false` as text.
+- Very large integers in numeric columns are written exactly, but some JSON readers, including JavaScript, round integers beyond 2^53.

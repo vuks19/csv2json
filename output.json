@@ -3,28 +3,28 @@
     {
         "city": "Nis",
         "email": "ana@example.com",
-        "id": "1",
+        "id": 1,
         "name": "Ana Jovanovic",
         "number": "060 000 000",
         "yes": false,
-        "zip": 389
+        "zip": "389"
     },
     {
         "city": "Belgrade",
         "email": "marko@example.com",
-        "id": "2",
+        "id": 2,
         "name": "Marko Petrovic",
         "number": "061 111 111",
         "yes": true,
-        "zip": 202
+        "zip": "202"
     },
     {
         "city": "Novi Sad",
         "email": "elena@example.com",
-        "id": "3",
+        "id": 3,
         "name": "Elena Nikolic",
         "number": "076 787 983",
         "yes": false,
-        "zip": 209
+        "zip": "209"
     }
 ]
