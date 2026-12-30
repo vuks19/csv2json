@@ -1,4 +1,4 @@
-id,name,email,city,yes
-1,Ana Jovanovic,ana@example.com,Nis,false
-2,Marko Petrovic,marko@example.com,Belgrade,true
-3,Elena Nikolic,elena@example.com,Novi Sad,false
+id,name,email,city,yes,number,zip
+1,Ana Jovanovic,ana@example.com,Nis,false,060 000 000,389
+2,Marko Petrovic,marko@example.com,Belgrade,true,061 111 111,202
+3,Elena Nikolic,elena@example.com,Novi Sad,false, 076 787 983,209

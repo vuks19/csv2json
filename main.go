@@ -5,10 +5,12 @@ import (
 	"encoding/json"
 	"errors"
 	"flag"
+	"fmt"
 	"io"
 	"log"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -39,20 +41,28 @@ func main() {
 		log.Fatal("Output file must have a .json extension")
 	}
 
-	outFile, err := os.Create(*outputFile)
+	// Write to a temporary file so a failed run keeps the existing output.
+	tmpFile := *outputFile + ".tmp"
+
+	outFile, err := os.Create(tmpFile)
 
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	defer outFile.Close()
+	fail := func(v any) {
+		outFile.Close()
+		os.Remove(tmpFile)
+		log.Fatal(v)
+	}
+
 
 	reader := csv.NewReader(file)
 
 	keys, err := reader.Read()
 
 	if err != nil {
-		log.Fatal(err)
+		fail(err)
 	}
 
 	for i := range keys {
@@ -60,11 +70,13 @@ func main() {
 	}
 
 	if ok := validKeys(keys); !ok {
-		log.Fatal("Invalid or duplicate keys")
+		fail("Invalid or duplicate keys")
+	}
+
 	}
 
 	if _, err := outFile.WriteString("[\n"); err != nil {
-		log.Fatal(err)
+		fail(err)
 	}
 
 	first := true
@@ -75,12 +87,12 @@ func main() {
 			break
 		}
 		if err != nil {
-			log.Fatal(err)
+			fail(err)
 		}
 
 		obj := make(map[string]any, len(keys))
 
-		for i, header := range keys {
+		for i, key := range keys {
 			if i < len(row) {
 				obj[header] = parseValues(strings.TrimSpace(row[i]))
 			}
@@ -88,7 +100,7 @@ func main() {
 
 		if !first {
 			if _, err := outFile.WriteString(","); err != nil {
-				log.Fatal(err)
+				fail(err)
 			}
 		}
 
@@ -96,16 +108,22 @@ func main() {
 
 		bytes, err := json.MarshalIndent(obj, "    ", "    ")
 		if err != nil {
-			log.Fatal(err)
+			fail(err)
 		}
 		if _, err := outFile.WriteString("\n    " + string(bytes)); err != nil {
-			log.Fatal(err)
+			fail(err)
 		}
 	}
 	if _, err := outFile.WriteString("\n]\n"); err != nil {
-		log.Fatal(err)
+		fail(err)
 	}
 
+	if err := outFile.Close(); err != nil {
+		fail(err)
+	}
+	if err := os.Rename(tmpFile, *outputFile); err != nil {
+		fail(err)
+	}
 }
 
 func parseValues(s string) any {
