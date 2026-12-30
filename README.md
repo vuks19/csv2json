@@ -93,6 +93,12 @@ go install github.com/vuks19/csv2json/cmd/csv2json@latest
 csv2json -source data.csv -output output.json -numericCols "zip"
 ```
 
+If you get `command not found`, Go's install folder isn't on your `PATH`. On macOS or Linux, add it to your shell's startup file (`~/.zshrc` for zsh, `~/.bashrc` for bash), then open a new terminal:
+
+```sh
+export PATH="$PATH:$(go env GOPATH)/bin"
+```
+
 Or run it from a clone of this repository:
 
 ```sh
