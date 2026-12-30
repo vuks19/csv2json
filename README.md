@@ -33,7 +33,7 @@ go build
 | `-output`      | no       | `output.json` | JSON file to write; must end in `.json`                 |
 | `-numericCols` | no       |               | Comma-separated columns whose numbers become JSON numbers |
 
-Names in `-numericCols` must match the header exactly, including case, with no spaces around the commas (`-numericCols id,zip`). A name that isn't in the header is an error. Without this flag, every number is written as a string.
+Names in `-numericCols` must match the header exactly, including case. Spaces around the commas are ignored, but then the list needs quotes (`-numericCols "id, zip"`). A name that isn't in the header is an error. Without this flag, every number is written as a string.
 
 An existing output file is replaced without warning, but only after the whole conversion succeeds; a failed run leaves it untouched. The tool prints nothing on success; on failure it logs the error and exits with status 1.
 
@@ -90,7 +90,7 @@ Values are trimmed of surrounding whitespace, then converted by the first rule t
 
 Input requirements:
 
-- The first row must be a header with unique, non-blank names. Whitespace around header names is kept, so `a, b` produces the keys `"a"` and `" b"`.
+- The first row must be a header with unique, non-blank names. Whitespace around header names is trimmed, so `a, b` produces the keys `"a"` and `"b"`, and `a, a` is rejected as a duplicate.
 - Every row must have the same number of fields as the header.
 - The delimiter must be a comma. Quoted fields and a UTF-8 byte order mark are supported.
 

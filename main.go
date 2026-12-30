@@ -60,7 +60,7 @@ func main() {
 
 	if *numericCols != "" {
 		for _, col := range strings.Split(*numericCols, ",") {
-			if strings.TrimSpace(col) != "" {
+			if col = strings.TrimSpace(col); col != "" {
 				numericColumns = append(numericColumns, col)
 			}
 		}
@@ -75,7 +75,7 @@ func main() {
 	}
 
 	for i := range keys {
-		keys[i] = strings.TrimPrefix(keys[i], "\ufeff")
+		keys[i] = strings.TrimSpace(strings.TrimPrefix(keys[i], "\ufeff"))
 	}
 
 	if ok := validKeys(keys); !ok {
