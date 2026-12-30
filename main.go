@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"flag"
-	"fmt"
 	"io"
 	"log"
 	"os"
@@ -16,8 +15,9 @@ import (
 )
 
 func main() {
-	sourceFile := flag.String("source", "", "Source file")
-	outputFile := flag.String("output", "output.json", "Output file")
+	sourceFile := flag.String("source", "", "-source=data.csv")
+	outputFile := flag.String("output", "output.json", "-output=data.json")
+	numericCols := flag.String("numericCols", "", "-numericCols=zip,value")
 
 	flag.Parse()
 
@@ -56,6 +56,15 @@ func main() {
 		log.Fatal(v)
 	}
 
+	numericColumns := []string{}
+
+	if *numericCols != "" {
+		for _, col := range strings.Split(*numericCols, ",") {
+			if strings.TrimSpace(col) != "" {
+				numericColumns = append(numericColumns, col)
+			}
+		}
+	}
 
 	reader := csv.NewReader(file)
 
@@ -73,6 +82,10 @@ func main() {
 		fail("Invalid or duplicate keys")
 	}
 
+	for _, col := range numericColumns {
+		if ok := slices.Contains(keys, col); !ok {
+			fail("Invalid numeric column")
+		}
 	}
 
 	if _, err := outFile.WriteString("[\n"); err != nil {
@@ -94,7 +107,7 @@ func main() {
 
 		for i, key := range keys {
 			if i < len(row) {
-				obj[header] = parseValues(strings.TrimSpace(row[i]))
+				obj[key] = parseValues(strings.TrimSpace(row[i]), key, numericColumns)
 			}
 		}
 
@@ -127,11 +140,11 @@ func main() {
 }
 
 func parseValues(s string) any {
-	if i, err := strconv.Atoi(s); err == nil {
-		return i
-	}
-	if f, err := strconv.ParseFloat(s, 64); err == nil {
-		return f
+func parseValues(s, key string, numericColumns []string) any {
+	if slices.Contains(numericColumns, key) {
+		if _, err := strconv.ParseFloat(s, 64); err == nil && json.Valid([]byte(s)) {
+			return json.Number(s)
+		}
 	}
 	lower := strings.ToLower(s)
 	if lower == "true" || lower == "false" {
