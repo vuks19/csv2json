@@ -172,8 +172,8 @@ The first two rows of `data.csv`:
 
 ```csv
 id,name,email,city,yes,number,zip
-1,Ana Jovanovic,ana@example.com,Nis,false,060 000 000,389
-2,Marko Petrovic,marko@example.com,Belgrade,true,061 111 111,202
+1,Emily Johnson,emily@example.com,New York,false,212-555-0101,10001
+2,Michael Williams,michael@example.com,Chicago,true,312-555-0102,60601
 ```
 
 Output with `-numericCols "zip"`:
@@ -182,22 +182,22 @@ Output with `-numericCols "zip"`:
 [
 
     {
-        "city": "Nis",
-        "email": "ana@example.com",
+        "city": "New York",
+        "email": "emily@example.com",
         "id": "1",
-        "name": "Ana Jovanovic",
-        "number": "060 000 000",
+        "name": "Emily Johnson",
+        "number": "212-555-0101",
         "yes": false,
-        "zip": 389
+        "zip": 10001
     },
     {
-        "city": "Belgrade",
-        "email": "marko@example.com",
+        "city": "Chicago",
+        "email": "michael@example.com",
         "id": "2",
-        "name": "Marko Petrovic",
-        "number": "061 111 111",
+        "name": "Michael Williams",
+        "number": "312-555-0102",
         "yes": true,
-        "zip": 202
+        "zip": 60601
     }
 ]
 ```
@@ -225,7 +225,7 @@ Input requirements:
 - Every row must have the same number of fields as the header.
 - The delimiter must be a comma. Quoted fields and a UTF-8 byte order mark are supported.
 
-Even in a `-numericCols` column, text that isn't a valid JSON number stays a string, without an error: leading zeros (`00123`), a leading plus (`+38160123`), `NaN`, `Infinity`, hexadecimal (`0x10`), a missing digit around the decimal point (`.5`, `5.`), and numbers too large for a 64-bit float (`1e999`).
+Even in a `-numericCols` column, text that isn't a valid JSON number stays a string, without an error: leading zeros (`00123`), a leading plus (`+12025550123`), `NaN`, `Infinity`, hexadecimal (`0x10`), a missing digit around the decimal point (`.5`, `5.`), and numbers too large for a 64-bit float (`1e999`).
 
 ## Limitations
 

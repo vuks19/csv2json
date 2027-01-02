@@ -1,24 +1,24 @@
 [
 
     {
-        "city": "Nis",
-        "email": "ana@example.com",
+        "city": "New York",
+        "email": "emily@example.com",
         "id": 1,
-        "name": "Ana Jovanovic",
+        "name": "Emily Johnson",
         "yes": false
     },
     {
-        "city": "Belgrade",
-        "email": "marko@example.com",
+        "city": "Chicago",
+        "email": "michael@example.com",
         "id": 2,
-        "name": "Marko Petrovic",
+        "name": "Michael Williams",
         "yes": true
     },
     {
-        "city": "Novi Sad",
-        "email": "elena@example.com",
+        "city": "Seattle",
+        "email": "sarah@example.com",
         "id": 3,
-        "name": "Elena Nikolic",
+        "name": "Sarah Miller",
         "yes": false
     }
 ]

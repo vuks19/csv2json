@@ -13,7 +13,7 @@ import (
 )
 
 func ExampleConvert() {
-	in := strings.NewReader("id,name,active\n1,Ana,true\n")
+	in := strings.NewReader("id,name,active\n1,Emily,true\n")
 	opts := csv2json.Options{NumericColumns: []string{"id"}}
 	if err := csv2json.Convert(in, os.Stdout, opts); err != nil {
 		panic(err)
@@ -24,7 +24,7 @@ func ExampleConvert() {
 	//     {
 	//         "active": true,
 	//         "id": 1,
-	//         "name": "Ana"
+	//         "name": "Emily"
 	//     }
 	// ]
 }
@@ -42,7 +42,7 @@ func TestConvertValues(t *testing.T) {
 		{"large integer", "12345678901234567890", true, json.Number("12345678901234567890")},
 		{"number in unlisted column", "42", false, "42"},
 		{"leading zeros", "00123", true, "00123"},
-		{"leading plus", "+381", true, "+381"},
+		{"leading plus", "+1202", true, "+1202"},
 		{"NaN", "NaN", true, "NaN"},
 		{"hexadecimal", "0x10", true, "0x10"},
 		{"no leading digit", ".5", true, ".5"},
